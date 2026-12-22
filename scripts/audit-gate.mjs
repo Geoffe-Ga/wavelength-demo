@@ -11,23 +11,8 @@
 
 import { execSync } from "node:child_process";
 
-const ALLOWLIST = [
-  {
-    id: "GHSA-mh99-v99m-4gvg", // brace-expansion OOM DoS, vulnerable <=5.0.7
-    reason:
-      "Only patched in brace-expansion 5.0.8+, which switched to named " +
-      "exports and breaks every legacy CJS consumer in this tree at " +
-      "runtime (eslint@8 chain, serve-handler, vitest coverage's nested " +
-      "minimatch — verified: coverage crashes with 'brace_expansion_1." +
-      "default is not a function'). npm's own fix is a breaking eslint-10/" +
-      "vitest-4 toolchain migration. All per-line patched releases " +
-      "(1.1.18 / 2.1.4 / 5.0.9) are pinned via overrides, which fixes the " +
-      "sibling advisory GHSA-3jxr-9vmj-r5cp outright and minimizes this " +
-      "one's surface. Dev/tooling + static-serve glob paths only.",
-    trackingIssue: "#17",
-    expires: "2026-09-30",
-  },
-];
+// Entry shape: { id, reason, trackingIssue, expires: "YYYY-MM-DD" }.
+const ALLOWLIST = [];
 
 function fail(msg) {
   console.error(`audit-gate: ${msg}`);
