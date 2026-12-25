@@ -195,6 +195,10 @@ export function HomePage() {
                 text={CLOSING.footnote.replace("{count}", String(MODES.length))}
               />
             </p>
+            <p className="footnote">
+              WavelengthWatch: <a href="/support">Support</a> ·{" "}
+              <a href="/privacy">Privacy policy</a>
+            </p>
           </div>
         </footer>
       </main>

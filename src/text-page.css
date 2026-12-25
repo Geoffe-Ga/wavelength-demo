@@ -1,0 +1,84 @@
+/* Plain reading pages: /support and /privacy. They share the site's tokens, top
+   bar and type with index.css, and drop the fixed wave behind the text. */
+@import "./index.css";
+
+.text-page .topbar {
+  position: absolute;
+}
+
+.text-card {
+  max-width: 720px;
+  margin: 112px auto 72px;
+  padding: 44px clamp(22px, 6vw, 60px) 52px;
+  border-radius: 26px;
+  background: var(--cream-soft);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 30px 60px -40px rgba(60, 48, 70, 0.5);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.text-card h1,
+.text-card h2,
+.text-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+.text-card h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.1rem, 5.4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.text-card h2 {
+  margin: 46px 0 12px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.text-card h3 {
+  margin: 28px 0 6px;
+  font-size: 1.18rem;
+  line-height: 1.35;
+}
+
+.text-card p,
+.text-card ul,
+.text-card ol {
+  margin: 0 0 16px;
+}
+.text-card .kicker {
+  margin-bottom: 14px;
+}
+.text-card ul,
+.text-card ol {
+  padding-left: 1.3em;
+}
+.text-card li {
+  margin-bottom: 8px;
+}
+.text-card strong {
+  color: var(--ink);
+}
+.text-card a {
+  text-underline-offset: 0.18em;
+}
+.text-updated {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* The note that a feature isn't out yet. */
+.not-yet {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .text-card {
+    margin: 92px 12px 32px;
+  }
+}

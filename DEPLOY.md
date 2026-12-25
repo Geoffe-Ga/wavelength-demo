@@ -7,7 +7,9 @@ bound to Railway's injected `$PORT`.
 What's already wired up:
 
 - **`npm run build`** → type-checks and produces `dist/` (set as the build command).
-- **`npm run start`** → `serve -s dist -l $PORT` (SPA fallback included).
+- **`npm run start`** → `serve dist -l $PORT`. Don't add `-s` (the single-page
+  fallback): with it, `/support` and `/privacy` open the home page. The site's own
+  routes use the hash (`#reference`), so they don't need it. Unknown addresses get a 404.
 - **`railway.json`** → tells Railway to use Nixpacks with the commands above.
 - **`engines.node >= 20`** → Nixpacks picks a modern Node.
 
