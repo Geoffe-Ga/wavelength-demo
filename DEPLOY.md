@@ -8,7 +8,9 @@ What's already wired up:
 
 - **`npm run build`** → type-checks and produces `dist/` (set as the build command).
 - **`npm run start`** → `serve -s dist -l $PORT` (SPA fallback included).
-- **`railway.json`** → tells Railway to use Nixpacks with the commands above.
+- **`.railway/railway.ts`** → the same settings, for Railway's command line tool
+  (`railway config plan`, then `railway config apply`). A push alone doesn't
+  apply it.
 - **`engines.node >= 20`** → Nixpacks picks a modern Node.
 
 ## One-time deploy (dashboard)
