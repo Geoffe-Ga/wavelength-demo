@@ -57,6 +57,15 @@ framing for the promo.
 
 Modes are colored by their AQAL quadrant from the sheet (`I`, `IT`, `WE`, `ITS`).
 
+## Support and privacy pages
+
+[`support.html`](support.html) and [`privacy.html`](privacy.html) are plain pages
+served at `/support` and `/privacy`. App Store Connect and the watch app point
+to them, so **don't rename or remove them**. Both say that signing in isn't
+available yet: take that note out of both once the App Store version has it, and
+change the policy's date whenever the policy changes. Their styles are in
+[`src/text-page.css`](src/text-page.css).
+
 ## Tech
 
 - [Vite](https://vitejs.dev/) + React 18 + TypeScript
