@@ -58,6 +58,14 @@ describe("the support and privacy pages", () => {
     expect(policy).toMatch(/Last updated [A-Z][a-z]+ \d{1,2}, 20\d\d/);
   });
 
+  it("say what a tip does, and what Apple tells me about it", () => {
+    expect(words(support)).toContain("a tip doesn't unlock anything");
+    expect(support).toContain('href="https://reportaproblem.apple.com"');
+    expect(words(privacy)).toContain(
+      "Apple doesn't give me your name or your card details.",
+    );
+  });
+
   it("agree on whether signing in is available yet", () => {
     const saysNotYet = (html: string) =>
       words(html).includes("Signing in isn't available yet.");
